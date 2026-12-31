@@ -1,0 +1,533 @@
+
+/* ==================================
+   UGDC PROJECT 03 - SCHOOL WEBSITE
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #263238;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #071b35;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h2 {
+    color: #e9ad37;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e9ad37;
+}
+
+.menu-btn {
+    display: none;
+    background: #e9ad37;
+    border: none;
+    padding: 8px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 500px;
+    background:
+        linear-gradient(rgba(7,27,53,.8), rgba(7,27,53,.8)),
+        url("../images/school-building.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #e9ad37;
+    color: #071b35;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #071b35;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* ACADEMIC CARDS */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h3 {
+    color: #164b78;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #071b35;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    section:not(.hero) {
+        padding: 45px 6%;
+    }
+}
+
+/* SCHOOL GALLERY */
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card h3 {
+    padding: 15px;
+    color: #071b35;
+}
+
+@media (max-width: 768px) {
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ADMISSION FORM */
+
+#admissionForm {
+    max-width: 500px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#admissionForm input,
+#admissionForm select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#admissionForm button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ==================================
+   SCHOOL NEWS SYSTEM
+================================== */
+
+.news-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 30px;
+
+}
+
+.news-card {
+
+    background: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+
+    text-align: left;
+
+    transition: transform .3s;
+
+}
+
+.news-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.news-card img {
+
+    width: 100%;
+
+    height: 200px;
+
+    object-fit: cover;
+
+}
+
+.news-content {
+
+    padding: 20px;
+
+}
+
+.news-date {
+
+    color: #e9ad37;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+}
+
+.news-content h3 {
+
+    color: #071b35;
+
+    margin: 12px 0;
+
+}
+
+.news-content p {
+
+    color: #555;
+
+    font-size: 14px;
+
+}
+
+@media (max-width: 768px) {
+
+    .news-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* ==================================
+   TEACHERS PROFILES
+================================== */
+
+.teachers-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 30px;
+
+}
+
+.teacher-card {
+
+    background: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+
+    transition: transform .3s;
+
+}
+
+.teacher-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.teacher-card img {
+
+    width: 100%;
+
+    height: 260px;
+
+    object-fit: cover;
+
+}
+
+.teacher-info {
+
+    padding: 20px;
+
+}
+
+.teacher-info h3 {
+
+    color: #071b35;
+
+    margin-bottom: 8px;
+
+}
+
+.teacher-info p {
+
+    color: #164b78;
+
+    font-weight: bold;
+
+}
+
+.teacher-info span {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-top: 8px;
+
+}
+
+@media (max-width: 768px) {
+
+    .teachers-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* ==================================
+   SCHOOL CONTACT SYSTEM
+================================== */
+
+.contact-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    margin-top: 30px;
+
+    text-align: left;
+
+}
+
+.contact-info,
+.contact-form {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+
+}
+
+.contact-info h3,
+.contact-form h3 {
+
+    color: #071b35;
+
+    margin-bottom: 20px;
+
+}
+
+.contact-info p {
+
+    margin-bottom: 15px;
+
+}
+
+#contactForm {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+#contactForm input,
+#contactForm textarea {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+
+}
+
+#contactForm textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+#contactForm button {
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+@media (max-width: 768px) {
+
+    .contact-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
